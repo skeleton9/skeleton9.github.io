@@ -20,6 +20,12 @@
           <span>{{ site.data.locales[include.lang].tabs.home | upcase }}</span>
         </a>
       </li>
+      <li class="nav-item">
+        <a href="{{ '/pages/zhengjing-hushuo/' | relative_url }}" class="nav-link">
+          <i class="fa-fw fas fa-calendar-day" aria-hidden="true"></i>
+          <span>正经胡说</span>
+        </a>
+      </li>
       <!-- the real tabs -->
       {% for tab in site.tabs %}
         <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">

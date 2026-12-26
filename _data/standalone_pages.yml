@@ -22,6 +22,12 @@
   icon: fa-stamp
   group: Tools
 
+- title: 正经胡说
+  description: 大象吾行的每日幽默日签，翻日历、存海报、读配文
+  url: /pages/zhengjing-hushuo/
+  icon: fa-calendar-day
+  group: Pages
+
 - title: 成年人的自我进化
   description: 关于成长、行动与人生复利的单页视觉思考框架
   url: /pages/m/adult-evolution.html
