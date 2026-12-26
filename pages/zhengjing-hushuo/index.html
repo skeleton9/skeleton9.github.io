@@ -8,9 +8,9 @@
 <meta name="description" content="大象吾行的《正经胡说》日历，一天一个笑话。翻日签，选月份，保存高清海报和朋友圈配文。">
 <meta property="og:title" content="正经胡说 · 每日日签">
 <meta property="og:image" content="https://dev.instjoy.com/pages/zhengjing-hushuo/posters/2027-12/2027-12.jpg">
-<link rel="stylesheet" href="./column.css">
-<script src="./issues.js?v=202712" defer></script>
-<script src="./column.js?v=webp1" defer></script>
+<link rel="stylesheet" href="./column.css?v=paper1">
+<script src="./issues.js?v=202712-paper1" defer></script>
+<script src="./column.js?v=paper1" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -26,7 +26,13 @@
 </div></header>
 <main class="wrap">
  <section class="stage" aria-label="日签海报">
-  <div id="art"><img id="poster" width="1440" height="1920" alt="正经胡说日签" tabindex="0" role="button" aria-label="放大日签" fetchpriority="high"></div>
+  <button id="art" type="button" data-state="loading" aria-label="正在加载日签" aria-busy="true">
+    <span id="sheet"></span>
+    <span class="poster-status" aria-hidden="true">
+      <span id="stamp"></span>
+      <span class="dots"><i></i><i></i><i></i></span>
+    </span>
+  </button>
   <div class="pager row">
     <button id="prev" aria-label="上一张"><svg class="back"><use href="#arrow"/></svg>上一张</button>
     <button id="date" title="选择日期"></button>
