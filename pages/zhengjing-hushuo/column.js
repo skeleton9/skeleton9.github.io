@@ -9,6 +9,14 @@
   const dateInChina = () => clock.format(new Date())
   const label = month => month.slice(0,4) + ' 年 ' + Number(month.slice(5)) + ' 月'
   const src = id => './posters/' + id.slice(0,7) + '/' + id + '.jpg'
+  function preview(image, id, small = false) {
+    const folder = small ? 'tiles' : 'previews'
+    image.onerror = () => {
+      image.onerror = null
+      image.src = small ? src(id).replace('/posters/', '/thumbs/') : src(id)
+    }
+    image.src = './' + folder + '/' + id.slice(0,7) + '/' + id + '.webp'
+  }
   const mobile = () => matchMedia('(max-width:820px)').matches
   const defaultIndex = () => byId.get(dateInChina()) ?? cards.length - 1
   let index, toastTimer
@@ -41,7 +49,7 @@
     $('month').value=month
     $('poster').alt = id + ' ' + alt
     $('poster').setAttribute('aria-label','放大海报 · '+alt)
-    $('poster').src = src(id)
+    preview($('poster'), id)
     $('date').textContent = id.replaceAll('-','.') + (cover?' · 封面':'')
     $('title').textContent = cover ? label(month)+'刊' : title
     $('caption').textContent = caption || '正经胡说，句句属实。'
@@ -67,7 +75,7 @@
       if(i===index) b.setAttribute('aria-current','true')
       image.loading='lazy'
       image.alt=id+' '+alt
-      image.src=src(id).replace('/posters/','/thumbs/')
+      preview(image, id, true)
       b.append(image)
       b.onclick=()=>{$('archive').close();show(i,true)}
       $('wall').append(b)
@@ -90,7 +98,7 @@
   }
   function openPoster() {
     const image=$('zoom').querySelector('img')
-    image.src=$('poster').src
+    image.src=src(cards[index].id)
     image.alt=$('poster').alt
     $('zoom').showModal()
   }
